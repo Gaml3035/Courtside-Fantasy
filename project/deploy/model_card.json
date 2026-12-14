@@ -1,0 +1,88 @@
+{
+  "model": "Lineal robusto (Huber)",
+  "task": "regression",
+  "target": "fantasy del siguiente partido = pts + 1,2*reb + 1,5*ast + 3*stl + 3*blk - tov",
+  "grain": "un jugador en un partido",
+  "features": [
+    "season_avg",
+    "last5",
+    "last10",
+    "std5",
+    "games_before",
+    "days_rest",
+    "b2b",
+    "is_home"
+  ],
+  "min_games_before": 5,
+  "trained_on": [
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22"
+  ],
+  "test_season": "2022-23",
+  "random_state": 42,
+  "best_params": {
+    "model__alpha": 0,
+    "model__epsilon": 1.01
+  },
+  "metrics": {
+    "mae_test": 7.7911,
+    "mae_rule_test": 7.9225,
+    "improvement_test": 0.0166,
+    "mae_cv_search": 7.7496,
+    "mae_cv_nested": 7.7499,
+    "range_coverage_test": 0.7956
+  },
+  "error_range": {
+    "level": 0.8,
+    "band_edges_on_prediction": [
+      null,
+      15,
+      25,
+      35,
+      45,
+      null
+    ],
+    "band_labels": [
+      "< 15",
+      "15-25",
+      "25-35",
+      "35-45",
+      "> 45"
+    ],
+    "q_low": [
+      -7.959,
+      -11.007,
+      -13.005,
+      -13.853,
+      -15.847
+    ],
+    "q_high": [
+      13.245,
+      13.8,
+      14.244,
+      15.168,
+      16.562
+    ]
+  },
+  "cost_assumption": {
+    "over": 2.0,
+    "under": 1.0,
+    "shift_by_band": [
+      -3.086,
+      -3.956,
+      -4.422,
+      -4.579,
+      -5.548
+    ]
+  },
+  "lookup_as_of": "2023-04-04",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0"
+  }
+}
